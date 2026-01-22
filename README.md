@@ -136,11 +136,5 @@ Acknowledgements
 ## Disclaimer & Ethics
 This is academic research and design work (Phase‑1) only. The repository does not process any real financial or PII data. Any future handling of sensitive data will follow applicable laws, institutional review, and privacy-preserving practices. Use of any proposed methods in production must comply with legal, regulatory, and ethical requirements.
 
-## Contact
-For questions, collaborations, or guidance:
-- Project lead: Faisal Durrani
-- (Add institutional email or GitHub contact as appropriate)
-
 ---
 
-If you find this work interesting, please star the repository and reach out if you'd like to collaborate on later phases.
