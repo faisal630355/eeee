@@ -1,125 +1,195 @@
 # AI-Powered Mule Account & Financial Fraud Network Detection
-### Temporal Graph Neural Networks (TGNN) + Explainable AI (XAI)
+## Temporal Graph Neural Networks (TGNN) + Explainable AI (XAI)
 
-> Major Project — Phase 1 (Design & Proposal)  
-> Dept. of Computer Science & Engineering, University College of Engineering (Autonomous), Osmania University  
+[![Project Phase](https://img.shields.io/badge/phase-1-design%20%26%20proposal-blue)]()
+[![Status](https://img.shields.io/badge/status-complete-green)]()
+[![License](https://img.shields.io/badge/license-UNSPECIFIED-lightgrey)]()
+
+> Major Project — Phase 1 (Analysis, Design & Proposal)  
+> Bachelor of Engineering — Artificial Intelligence & Machine Learning  
+> University College of Engineering (Autonomous), Osmania University  
 > Academic Year: 2025–2026
 
 ---
 
 Table of Contents
-- [Project Summary](#project-summary)
-- [Why this matters](#why-this-matters)
-- [Scope & Current Status](#scope--current-status)
-- [Goals & Deliverables](#goals--deliverables)
-- [High-level Architecture](#high-level-architecture)
-- [Core Concepts & Algorithms](#core-concepts--algorithms)
-- [Planned Technology Stack](#planned-technology-stack)
-- [Evaluation & Metrics](#evaluation--metrics)
-- [Repository Contents (Phase‑1)](#repository-contents-phase-1)
-- [Roadmap (Next Phases)](#roadmap-next-phases)
+- [Overview](#overview)
+- [Motivation](#motivation)
+- [Problem Statement](#problem-statement)
+- [Key Contributions (Phase‑1)](#key-contributions-phase-1)
+- [Goals & Objectives](#goals--objectives)
+- [High-Level Design & Architecture](#high-level-design--architecture)
+- [Algorithms & Methods (Design)](#algorithms--methods-design)
+- [Planned Tech Stack](#planned-tech-stack)
+- [Repository Contents (What’s in Phase‑1)](#repository-contents-whats-in-phase-1)
+- [Evaluation & Metrics (Planned)](#evaluation--metrics-planned)
+- [Roadmap & Future Work](#roadmap--future-work)
 - [Team & Acknowledgements](#team--acknowledgements)
-- [Disclaimer & Ethics](#disclaimer--ethics)
+- [How to Contribute](#how-to-contribute)
+- [Ethics & Disclaimer](#ethics--disclaimer)
+- [References](#references)
 - [Contact](#contact)
 
 ---
 
-## Project Summary
-This project proposes an explainable, graph-based framework to detect mule accounts and coordinated multi-hop financial fraud in near real time. We model payment flows as dynamic temporal graphs and apply Temporal Graph Neural Networks (TGNNs) together with Explainable AI (XAI) techniques to produce actionable, regulator-friendly alerts.
+## Overview
+This project proposes an explainable, graph-based framework to detect mule accounts and coordinated multi-hop financial fraud in near real time. We represent payment flows as dynamic temporal graphs and design Temporal Graph Neural Network (TGNN) models augmented with Explainable AI (XAI) modules to produce actionable, regulator-friendly alerts.
 
-Key ideas:
-- Represent accounts as nodes and transactions as time-stamped directed edges.
-- Model temporal evolution of transaction networks to detect coordinated behavior.
-- Provide human-interpretable explanations for flagged entities and alerts.
+Phase‑1 delivers the full problem analysis, literature review, system design (including UML diagrams), algorithmic pseudocode, and an implementation plan. No model training or production code is included in this phase.
 
-## Why this matters
-Modern digital payment systems (e.g., UPI) enable high-volume, high-velocity transfers. Fraudsters leverage mule accounts and multi-hop transfers to obfuscate illicit proceeds. Traditional rule-based AML systems that analyze transactions in isolation struggle to detect such coordinated, temporally-evolving networks and often produce many false positives.
+---
 
-## Scope & Current Status
-Phase-1 (Design & Proposal) — COMPLETED: problem analysis, literature review, requirement analysis, system architecture, UML diagrams, algorithm designs, and implementation planning.
+## Motivation
+Modern payment rails (e.g., UPI) enable rapid, high-volume transfers. Fraudsters exploit this velocity by using mule accounts and orchestrating multi-hop transfers to obscure origin and destination of illicit funds. Traditional AML approaches — rule-based systems and transaction-level ML — lack the relational and temporal awareness necessary to detect these coordinated networks reliably.
 
-Important: This repository contains design artifacts and planning material only. There is no model training, production code, or processing of live financial data in this phase.
+---
 
-## Goals & Deliverables
+## Problem Statement
+Financial institutions lack an effective, real-time, explainable graph-based detection system that:
+- models account relationships and multi-hop money flows,
+- captures temporal evolution of fraud patterns,
+- provides regulator-friendly explanations for flagged cases,
+- scales to large payment networks with low latency.
 
-Primary goals
-- Model transactions as dynamic graphs and detect mule networks using TGNNs.
-- Produce explainable alerts suitable for STR (Suspicious Transaction Report) workflows.
+---
 
-Secondary goals
-- Incorporate multi-modal signals (KYC, device, geo, behavioral).
-- Design a scalable, real-time architecture for large payment systems.
-- Reduce false positives relative to legacy AML rules.
+## Key Contributions (Phase‑1)
+- Formal problem definition and threat modeling for mule-account networks.
+- Comprehensive literature review of TGNNs, GNN explainability, and AML practices.
+- System architecture design with component responsibilities and dataflows.
+- UML artifacts: use-case, sequence, class, component, and deployment diagrams.
+- Algorithmic designs and pseudocode for graph construction, TGNN, and XAI.
+- Evaluation plan, metric definitions, and risk/mitigation analysis.
+- STR (Suspicious Transaction Report) templates and analyst workflow designs.
 
-## High-level Architecture
-Modular pipeline (planned):
+---
+
+## Goals & Objectives
+
+Primary
+- Model transactions as dynamic directed graphs.
+- Detect mule accounts and coordinated networks using TGNNs.
+- Produce interpretable explanations to support STR filing and audits.
+
+Secondary
+- Integrate multi-modal signals (KYC, device, geo, behavioral).
+- Reduce false positives vs. legacy AML rules.
+- Design a scalable, modular architecture ready for Phase‑2 implementation.
+
+---
+
+## High-Level Design & Architecture
+Conceptual pipeline (planned):
 1. Transaction ingestion (streaming)
 2. Preprocessing & feature engineering
-3. Dynamic graph construction (time-stamped edges)
-4. Temporal GNN model for anomaly/score generation
-5. Multi-modal risk scoring & thresholding
-6. Explainability module (e.g., SHAP, GNNExplainer)
-7. STR generation & AML officer dashboard
+3. Dynamic transaction graph construction (time-stamped directed edges)
+4. Temporal GNN inference (TGNN)
+5. Multi-modal risk scoring & aggregation
+6. Explainability module (feature and subgraph attribution)
+7. STR generation and analyst dashboard
 
-Notes:
-- Nodes = accounts; edges = directed transactions with timestamps and features (amount, channel, metadata).
-- System is designed for real-time or near-real-time detection and analyst-in-the-loop review.
+Design notes:
+- Use sliding windows and stream-updates for near-real-time detection.
+- Nodes: accounts (with KYC & behavioral features). Edges: transactions (amount, timestamp, channel).
+- Explanations: feature-level (SHAP-like) + structural (GNNExplainer / subgraph attribution).
 
-## Core Concepts & Algorithms (Phase-1 designs)
-- Transaction graph construction and windowing strategies (sliding vs. tumbling)
-- Temporal encoding (relative/absolute time features, event histories)
-- TGNN architectures (recurrent-temporal message passing, temporal attention)
-- Multi-hop influence tracing to detect coordinated chains
-- Explainability techniques to attribute risk to subgraphs, features, and events
-- STR generation templates mapping model signals to investigative narratives
+Architecture diagram: (See /docs/diagrams/*.png in repository — conceptual and detailed views)
 
-All algorithms currently exist as conceptual designs and pseudocode documented in the repo.
+---
 
-## Planned Technology Stack (Phase-2 onward)
+## Algorithms & Methods (Design)
+All algorithms in Phase‑1 are documented as conceptual designs and pseudocode.
+
+1. Transaction Graph Construction
+   - Stream-to-graph ingestion, time-windowing strategies (sliding/tumbling), edge deduplication, and aggregation.
+
+2. Temporal Encoding & Feature Engineering
+   - Time-relative features, inter-event intervals, rolling statistics, behavior histograms, and KYC-derived features.
+
+3. Temporal Graph Neural Network (TGNN) Architecture
+   - Time-aware message passing, temporal attention or recurrent aggregation, multi-hop propagation for chain detection, and incremental embedding updates.
+
+4. Multi-Modal Risk Scoring
+   - Ensemble of TGNN output, behavioral anomaly detectors, KYC checks, and rule-based heuristics; weighted aggregation and thresholding.
+
+5. Explainability
+   - SHAP-style feature attributions for node-level scores and GNNExplainer-style subgraph explanations for network-level alarms.
+
+6. STR Generation
+   - Template-based STR with risk scores, prioritized evidence transactions, and an explanation summary for investigators.
+
+---
+
+## Planned Tech Stack
+(Phase‑2 onward — technologies chosen for prototyping and productionization)
 - Language: Python
-- APIs: FastAPI
+- Model & Graph Libraries: PyTorch, PyTorch Geometric / PyG-Temporal
 - Streaming: Apache Kafka
-- Graph ML: PyTorch / PyTorch Geometric Temporal
-- Explainability: SHAP, GNNExplainer, custom subgraph attribution
-- Storage: Relational DB + Graph DB (e.g., Neo4j or Dgraph)
-- Dashboard: Web UI (React / Vue)
+- API: FastAPI
+- Graph DB: Neo4j / Dgraph (for graph analytics & visualization)
+- Storage: PostgreSQL (feature store), object storage for artifacts
+- Explainability: SHAP, GNNExplainer, custom attribution tools
+- Frontend: React / Vue dashboard for analysts
 
-(Technologies listed are planned for implementation in later phases.)
-
-## Evaluation & Metrics (planned)
-- Precision, Recall, F1
-- ROC-AUC
-- False Positive Rate (FPR)
-- Time-to-detect (latency)
-- Analyst workload reduction (operational metric)
-
-Datasets, synthetic benchmarks, and evaluation protocols are planned for Phase‑2 and documented in the proposal.
+---
 
 ## Repository Contents (Phase‑1)
-What you will find in this repo now:
-- Problem statement, requirements, and use-cases
-- Literature review and references
-- System architecture diagrams (UML)
-- Algorithm designs and pseudocode
-- Data model and feature design documents
-- Implementation plan, timelines, and risk assessment
-- Templates for STR and analyst workflows
+Suggested / present structure (Phase‑1 artifacts)
+- /docs/                — design docs, diagrams, evaluation plans
+- /papers/              — curated literature references and notes
+- /design/              — UML diagrams and architecture blueprints
+- /algorithms/          — pseudocode & algorithm walkthroughs
+- /templates/           — STR templates, investigation playbooks
+- /risk-assessment/     — threat model, risk & mitigation
+- README.md             — this file
 
-No runnable detection model or production pipeline is included in Phase‑1.
+Note: No runnable detection code or datasets are included in Phase‑1.
 
-## Roadmap (Next Phases)
-Phase‑2 (Implementation)
-- Build ingestion and graph-construction primitives
-- Implement TGNN prototypes and training pipelines
-- Integrate XAI modules and STR templates
+---
 
-Phase‑3 (Evaluation & Pilot)
-- Dataset collection / synthetic data generation
-- Model benchmarking and optimization
-- Pilot deployments and RBI sandbox testing
+## Evaluation & Metrics (Planned)
+Planned evaluation metrics and operational KPIs:
+- Precision, Recall, F1-score
+- ROC-AUC
+- False Positive Rate (FPR)
+- Time-to-Detect (latency)
+- Analyst triage time and workload reduction
+- Robustness checks: adversarial simulations and data drift analysis
 
-Phase‑4 (Productionization)
-- Scalability, monitoring, adversarial robustness, privacy-preserving approaches (federation)
+Datasets: combination of synthetic benchmarks, anonymized/consented datasets, and industry collaborations (subject to approvals).
+
+---
+
+## Roadmap & Future Work
+Phase‑2: Prototype
+- Implement ingestion & graph-construction primitives
+- TGNN model prototyping and training pipelines
+- XAI module integration and STR automation
+
+Phase‑3: Evaluation & Pilot
+- Synthetic and real-world dataset testing
+- Model benchmarking, hyperparameter search, adverse-case analysis
+- RBI sandbox / bank pilot integrations
+
+Phase‑4: Productionization
+- Scalability & latency optimization
+- Monitoring, governance, privacy (federated learning, differential privacy)
+- Compliance review and deployment
+
+---
+
+## How to Contribute
+Contributions are welcome (design, literature, implementation in later phases):
+- Read Phase‑1 docs and design artifacts in /docs and /design
+- Open issues for discussion or improvement suggestions
+- Propose pull requests for documentation, diagrams, and algorithms
+- For Phase‑2 coding contributions: follow coding standards and add tests
+
+Guidelines:
+- Use descriptive issues and link to relevant diagrams/docs
+- Keep changes scoped and add tests/docs for any design edits
+
+---
 
 ## Team & Acknowledgements
 Team
@@ -130,11 +200,22 @@ Team
 Project Guide
 - Dr. B. Sujatha — Assistant Professor, Dept. of CSE, UCE (A), Osmania University
 
-Acknowledgements
-- Faculty and departmental support; references to prior research (TGNNs, XAI, AML guidelines).
+## Ethics & Disclaimer
+This repository contains academic Phase‑1 work only. It does NOT process or store real financial or personally identifiable information (PII). Any future handling of sensitive or production data must strictly follow legal, regulatory, and institutional review board (IRB) requirements, and will adopt privacy-preserving techniques where applicable.
 
-## Disclaimer & Ethics
-This is academic research and design work (Phase‑1) only. The repository does not process any real financial or PII data. Any future handling of sensitive data will follow applicable laws, institutional review, and privacy-preserving practices. Use of any proposed methods in production must comply with legal, regulatory, and ethical requirements.
+This design is for research and academic purposes; any operational deployment requires thorough compliance, security assessments, and domain approvals.
 
 ---
 
+## References
+(Representative topics — see /papers for curated readings)
+- Temporal Graph Neural Networks and temporal GNN literature
+- Explainable AI for graph models (GNNExplainer, SHAP adaptations)
+- AML guidelines and Suspicious Transaction Report (STR) regulations
+
+---
+
+## Contact
+Project lead: Faisal Durrani  
+
+---
